@@ -62,12 +62,6 @@ public class ExampleClass()
 
 as you can see its pretty easy, you can add as many constructor arguments as you want to, this is made to help the [reflection of Class Registry](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/ClassRegistry.cs#L120) when creating instances from overridable classes.
 
-## Class overwritten event
-
-Inside the Class Registry, you'll find an event that passes a `ClassRegistryItem`, this can be useful to identify the default class of the class you've just overwritten.
-
-This event gets fired each time you overwrite a class through `ClassRegistry.OverwriteClass`, you can use the event to refresh your application and recreate any instance that was created through `ClassRegistry.CreateInstance`.
-
 # How to use
 
 You can overwrite classes anywhere in your application, a mod, a shared library, anywhere, making this extremely dynamic, to get to know how to use it, let's see a simple example:
@@ -115,6 +109,12 @@ instance.DoSomething(); // "Hello Hell!"
 ```
 
 and voila, it's easy as that.
+
+# Class overwritten event
+
+Inside the Class Registry, you'll find an event that passes a `ClassRegistryItem`, this can be useful to identify the default class of the class you've just overwritten.
+
+This event gets fired each time you overwrite a class through `ClassRegistry.OverwriteClass`, you can use the event to refresh your application and recreate any instance that was created through `ClassRegistry.CreateInstance`.
 
 # Limitations
 
