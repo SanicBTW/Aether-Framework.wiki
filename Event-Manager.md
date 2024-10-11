@@ -168,8 +168,9 @@ this type of targetting makes it really specific to which mod to dispatch the ev
 
 Ok phew, now we chillin with the next few sections, let's talk about the built-in events of the framework, I tried my best to not have a lot of them to reduce the bloat as much as possible:
 
-- [Hot Reload Cache Clear Event](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/Events/HRCacheClearEvent.cs) (aka HRCacheClearEvent), this event it's fired before .NET applies the new changes.
-- [Hot Reload Update Application Event](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/Events/HRUpdateApplicationEvent.cs) (aka HRUpdateApplicationEvent), this event it's fired when the new changes were applied.
+- [Hot Reload Cache Clear Event](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/Events/HRCacheClearEvent.cs) (aka HRCacheClearEvent), this event is fired before .NET applies the new changes.
+- [Hot Reload Update Application Event](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/Events/HRUpdateApplicationEvent.cs) (aka HRUpdateApplicationEvent), this event is fired when the new changes were applied.
+- [Class Overwritten Event](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/Events/ClassOverwrittenEvent.cs), this event is fired when there was a successful class overwrite, passes the updated registry item, this event is available since 1.1.
 
 # The end
 
