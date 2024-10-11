@@ -10,8 +10,6 @@ Let's get to learn how to use it!
 
 First of all, you need to learn what this object is, a [Class Registry Item](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/Data/ClassRegistryItem.cs) is an object that represents a class that can be overwritten, it keeps a reference to the default class to be able to reset to the default class whenever is needed.
 
-As you can see in the class, the references are saved as an object since I don't know how to properly use generics in C# (not like Haxe atleast), but I take advantage of C#'s base object class.
-
 # Registering classes
 
 In order to use this feature, you need to register the overridable classes in the registry, to do so you only have to run
@@ -28,9 +26,7 @@ You can use this function as many times as you want, everything will go to the [
 
 This attribute was made to be able to override classes easily, without having to extend any class or anything, now you'll learn how to use it.
 
-## Without constructor arguments
-
-To mark a class without constructor arguments its as easy as just adding the attribute, check out the example:
+To mark a class as overridable is extremely easy, you only need to add the attribute as seen in the example:
 
 ```cs
 [OverridableClass]
@@ -45,22 +41,28 @@ public class ExampleClass
 
 now `ExampleClass` will get added to the `Class Registry` and will be able to get overriden.
 
-## With constructor arguments
+## Note
 
-If your class requires constructor arguments, you need to pass the types of the arguments in the attribute, check the following example:
+With 1.1 there's no need to add the constructor argument types to the attribute, please check the [1.0 to 1.1 migration guide](https://github.com/SanicBTW/Aether-Framework/wiki/Migration-1.0-to-1.1#overridable-class-attribute) for more information
+
+# Generic Assist Attribute
+
+With 1.1, this attribute was added in order to support generics to a point where you can use them properly, the way you use it is pretty easy, check the following example:
 
 ```cs
-[OverridableClass(typeof(string), typeof(int))]
-public class ExampleClass()
+[OverridableClass]
+[GenericAssist(typeof(string)]
+public class Class1<T>
 {
-    public ExampleClass(string str, int num)
-    {
-    }
-    // Class methods
+ public Class1(T value)
+ {
+ }
 }
 ```
 
-as you can see its pretty easy, you can add as many constructor arguments as you want to, this is made to help the [reflection of Class Registry](https://github.com/SanicBTW/Aether-Framework/blob/master/AetherFramework/ClassRegistry.cs#L120) when creating instances from overridable classes.
+now when loading up the overridable classes, this class will be saved as `[Class1][string]`, when calling CreateInstance of the generic class, you need to pass the proper generic type to the class so the registry can get the correct registry item, if not, it will crash.
+
+You can add as many arguments as you want in the attribute, the attribute is only there to let the framework know WHICH types you will use 100% when developing the app.
 
 # How to use
 
@@ -112,13 +114,17 @@ and voila, it's easy as that.
 
 # Class overwritten event
 
-Inside the Class Registry, you'll find an event that passes a `ClassRegistryItem`, this can be useful to identify the default class of the class you've just overwritten.
+You can listen for the event through the Event Manager, it gives you a `ClassRegistryItem`, this can be useful to identify the default class of the class you've just overwritten.
 
 This event gets fired each time you overwrite a class through `ClassRegistry.OverwriteClass`, you can use the event to refresh your application and recreate any instance that was created through `ClassRegistry.CreateInstance`.
 
+## Note
+
+The event place changed with 1.1, please check the [1.0 to 1.1 migration guide](https://github.com/SanicBTW/Aether-Framework/wiki/Migration-1.0-to-1.1#class-overwritten-event)
+
 # Limitations
 
-Overwriting an already overwritten class can lead to unexpected behaviour, the framework is missing a security check to avoid this behaviour, it's expected to release with 1.0.1 or with 1.1.0, but for now you should be careful on what classes you overwrite and which mod overwrites it.
+Overwriting an already overwritten class can lead to unexpected behaviour, the framework is missing a security check to avoid this behaviour, it's expected to release with 1.1.1 or with 1.2.0, but for now you should be careful on what classes you overwrite and which mod overwrites it.
 
 This approach makes you, the developer, increase the code for making a class be properly overwritten and moddable, but the result its totally worth it.
 
