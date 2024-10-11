@@ -1,1 +1,1 @@
-Wiki for Aether Framework 1.0, [moving to 1.1](https://github.com/SanicBTW/Aether-Framework/wiki/Migration-1.0-to-1.1).
+Wiki for Aether Framework 1.1, [moving to 1.1 from 1.0](https://github.com/SanicBTW/Aether-Framework/wiki/Migration-1.0-to-1.1).
