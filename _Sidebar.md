@@ -4,6 +4,9 @@
 ## Functionality
 * [Class Overwriting](https://github.com/SanicBTW/Aether-Framework/wiki/Class-Overwriting)
 * [Mod Loader](https://github.com/SanicBTW/Aether-Framework/wiki/Mod-Loader)
+* [Event Manager](https://github.com/SanicBTW/Aether-Framework/wiki/Event-Manager)
 * [Examples](https://github.com/SanicBTW/Aether-Framework/wiki/Examples)
 ## Structure
 * WIP
+## Migration
+* [1.0 -> 1.1](https://github.com/SanicBTW/Aether-Framework/wiki/Migration-1.0-to-1.1)
