@@ -7,7 +7,7 @@ This event system handles 2 types of events:
 - Global Events
 - Targeted Events
 
-and you can cancel the events when dispatching them, to stop default behaviour and such but before starting with that, you might wanna know how to create your own events, let's get started with it then.
+but you might wanna know how to create your own events, let's get started with it then.
 
 # Custom Global Events
 
